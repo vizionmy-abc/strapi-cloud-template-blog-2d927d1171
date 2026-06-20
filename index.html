@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kham Pha Viet Nam - Vietnam Travel Guide</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;color:#333;background:#f8f9fa}
+nav{background:linear-gradient(135deg,#1a5276,#2e86c1);padding:1rem 2rem;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#fff;font-size:1.6rem;font-weight:700;text-decoration:none}
+.logo span{color:#f39c12}
+nav ul{display:flex;gap:2rem;list-style:none}
+nav ul a{color:rgba(255,255,255,.85);text-decoration:none;font-weight:500;transition:.3s}
+nav ul a:hover{color:#f39c12}
+.hero{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1600') center/cover;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:2rem}
+.hero h1{font-size:clamp(2rem,5vw,4rem);margin-bottom:1rem;text-shadow:2px 2px 8px rgba(0,0,0,.5)}
+.hero h1 span{color:#f39c12}
+.hero p{font-size:1.2rem;max-width:700px;margin:0 auto 2rem;opacity:.9}
+.btn{display:inline-block;padding:.85rem 2.2rem;border-radius:50px;font-weight:600;text-decoration:none;cursor:pointer;border:none;font-size:1rem;transition:.3s}
+.btn-primary{background:#f39c12;color:#fff}
+.btn-primary:hover{background:#d68910;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#fff;border:2px solid #fff;margin-left:1rem}
+.btn-outline:hover{background:rgba(255,255,255,.15)}
+.stats{background:linear-gradient(135deg,#1a5276,#154360);padding:2rem;color:#fff}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stats-item h3{font-size:2.2rem;color:#f39c12;font-weight:700}
+.stats-item p{font-size:.9rem;opacity:.8;margin-top:.3rem}
+.section{padding:4rem 2rem}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:3rem}
+.section-title h2{font-size:2.2rem;color:#1a5276;margin-bottom:.5rem}
+.section-title p{color:#666;max-width:600px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:2rem}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);transition:.3s;cursor:pointer}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 35px rgba(0,0,0,.15)}
+.card-img{height:220px;overflow:hidden;position:relative}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .card-img img{transform:scale(1.07)}
+.card-badge{position:absolute;top:1rem;right:1rem;background:#f39c12;color:#fff;padding:.3rem .8rem;border-radius:20px;font-size:.8rem;font-weight:600}
+.card-body{padding:1.4rem}
+.card-body h3{font-size:1.2rem;color:#1a5276;margin-bottom:.6rem}
+.card-body p{color:#666;font-size:.93rem;line-height:1.6}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:1rem;border-top:1px solid #f0f0f0}
+.card-meta span{font-size:.85rem;color:#999}
+.card-meta a{color:#2e86c1;font-weight:600;font-size:.9rem;text-decoration:none}
+.card-meta a:hover{color:#f39c12}
+.why-section{background:linear-gradient(135deg,#eaf4fb,#d6eaf8);padding:4rem 2rem}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2rem;max-width:1200px;margin:0 auto}
+.why-card{background:#fff;border-radius:16px;padding:2rem;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.06);transition:.3s}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.why-icon{font-size:2.5rem;margin-bottom:1rem}
+.why-card h3{color:#1a5276;font-size:1.1rem;margin-bottom:.6rem}
+.why-card p{color:#777;font-size:.9rem;line-height:1.6}
+.loading{text-align:center;padding:4rem;color:#666}
+.spinner{border:4px solid #f0f0f0;border-top:4px solid #2e86c1;border-radius:50%;width:50px;height:50px;animation:spin 1s linear infinite;margin:0 auto 1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.active{display:flex}
+.modal{background:#fff;border-radius:20px;max-width:750px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-header{position:relative;height:280px;overflow:hidden;border-radius:20px 20px 0 0}
+.modal-header img{width:100%;height:100%;object-fit:cover}
+.modal-close{position:absolute;top:1rem;right:1rem;background:rgba(0,0,0,.5);color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-body{padding:2rem}
+.modal-body h2{color:#1a5276;font-size:1.8rem;margin-bottom:.5rem}
+.modal-body .meta{color:#999;font-size:.9rem;margin-bottom:1.5rem}
+.modal-body .content{color:#444;line-height:1.8;font-size:1rem}
+.tag{display:inline-block;background:#eaf4fb;color:#2e86c1;padding:.3rem .7rem;border-radius:20px;font-size:.8rem;margin:.2rem}
+footer{background:linear-gradient(135deg,#1a3a4a,#0d2233);color:#ccc;padding:3rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.footer-section h4{color:#f39c12;font-size:1.1rem;margin-bottom:1rem}
+.footer-section p,.footer-section li{font-size:.9rem;line-height:1.8;color:#aaa}
+.footer-section ul{list-style:none}
+.footer-section a{color:#aaa;text-decoration:none}
+.footer-section a:hover{color:#f39c12}
+.footer-bottom{text-align:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1);color:#888;font-size:.85rem}
+.source-badge{text-align:center;margin-top:1.5rem;padding:.6rem 1.2rem;border-radius:30px;display:inline-block;font-size:.85rem}
+.source-live{background:#d4edda;color:#155724}
+.source-static{background:#fff3cd;color:#856404}
+@media(max-width:768px){.stats-inner{grid-template-columns:repeat(2,1fr)}.nav-inner ul{display:none}.modal-header{height:200px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#">Kham Pha <span>Viet Nam</span></a>
+    <ul>
+      <li><a href="#destinations">Diem Den</a></li>
+      <li><a href="#why">Vi Sao Chon VN</a></li>
+      <li><a href="#footer">Lien He</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Kham Pha <span>Viet Nam</span> Tuyet Voi</h1>
+    <p>Tu Vinh Ha Long huyen ao den bien Phu Quoc xanh trong - Viet Nam la diem den khong the bo qua trong cuoc doi ban.</p>
+    <a href="#destinations" class="btn btn-primary">Kham Pha Ngay</a>
+    <a href="#why" class="btn btn-outline">Tai Sao Viet Nam?</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stats-item"><h3>63</h3><p>Tinh Thanh Pho</p></div>
+    <div class="stats-item"><h3>8</h3><p>Di San The Gioi UNESCO</p></div>
+    <div class="stats-item"><h3>3,260km</h3><p>Duong Bo Bien</p></div>
+    <div class="stats-item"><h3>18M+</h3><p>Khach Du Lich/Nam</p></div>
+  </div>
+</div>
+
+<section class="section" id="destinations">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>Diem Den Hap Dan</h2>
+      <p>Nhung dia diem du lich tuyet dep nhat Viet Nam - moi noi mot ve dep rieng, mot cam xuc rieng</p>
+    </div>
+    <div id="articles-grid" class="grid">
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Dang tai du lieu...</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:1.5rem">
+      <div id="source-indicator"></div>
+    </div>
+  </div>
+</section>
+
+<section class="why-section" id="why">
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>Vi Sao Chon Viet Nam?</h2>
+      <p>Kham pha ly do tai sao Viet Nam la diem den yeu thich cua hang trieu du khach quoc te</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">🏖️</div><h3>Bien Dao Tuyet Dep</h3><p>Hang nghin km bien voi cac bai tam cat trang, nuoc xanh trong nhu pha le</p></div>
+      <div class="why-card"><div class="why-icon">🍜</div><h3>Am Thuc Phong Phu</h3><p>Pho, Banh mi, Bun bo Hue... am thuc Viet Nam duoc the gioi cong nhan</p></div>
+      <div class="why-card"><div class="why-icon">🏛️</div><h3>Van Hoa 4000 Nam</h3><p>Nen van hoa dam da ban sac voi cac le hoi truyen thong doc dao qua hang ngan nam lich su</p></div>
+      <div class="why-card"><div class="why-icon">💰</div><h3>Chi Phi Hop Ly</h3><p>Trai nghiem tuyet voi voi chi phi phai chang - mot trong nhung diem den gia tri nhat the gioi</p></div>
+      <div class="why-card"><div class="why-icon">🌿</div><h3>Thien Nhien Hoanh Trang</h3><p>Tu ruong bac thang Sa Pa den hang dong Phong Nha - canh quan thien nhien da dang va an tuong</p></div>
+      <div class="why-card"><div class="why-icon">😊</div><h3>Nguoi Dan Than Thien</h3><p>Nguoi Viet Nam noi tieng than thien, hieu khach, luon chao don du khach bang nu cuoi am ap</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-section">
+      <h4>Kham Pha Viet Nam</h4>
+      <p>Trang web huong dan du lich Viet Nam voi thong tin chinh xac, cap nhat ve cac diem den dep nhat ca nuoc.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Diem Den</h4>
+      <ul>
+        <li><a href="#">Vinh Ha Long</a></li>
+        <li><a href="#">Pho Co Hoi An</a></li>
+        <li><a href="#">Sa Pa</a></li>
+        <li><a href="#">Dao Phu Quoc</a></li>
+        <li><a href="#">Ha Noi</a></li>
+        <li><a href="#">TP Ho Chi Minh</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Thong Tin Huu Ich</h4>
+      <ul>
+        <li><a href="#">Visa & Nhap Canh</a></li>
+        <li><a href="#">Giao Thong</a></li>
+        <li><a href="#">Am Thuc</a></li>
+        <li><a href="#">Luu Tru</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Lien He</h4>
+      <p>Email: info@khamphavietnam.vn</p>
+      <p>Hotline: 1800 xxx xxx</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Kham Pha Viet Nam | Powered by Strapi CMS</p>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <img id="modal-img" src="" alt="">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <h2 id="modal-title"></h2>
+      <div class="meta" id="modal-meta"></div>
+      <div class="content" id="modal-content"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'https://meaningful-canvas-e22ca35c6b.strapiapp.com/api/articles?populate=*&pagination[pageSize]=20';
+const PROXY = 'https://corsproxy.io/?' + encodeURIComponent(API);
+
+const FALLBACK = [
+  {id:1,title:'Vinh Ha Long - Ky Quan Thien Nhien The Gioi',description:'Vinh Ha Long la di san thien nhien the gioi voi hang nghin hon dao da ky bi',slug:'vinh-ha-long',region:'Quang Ninh',image:'https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600',content:'Vinh Ha Long - mot trong nhung ky quan thien nhien dep nhat the gioi, duoc UNESCO cong nhan hai lan. Voi hon 1.969 hon dao da voi lon nho, Vinh Ha Long tao nen khung canh tuyet dep nhu mot buc tranh son thuy huu tinh. Du khach co the kham pha cac hang dong lung linh, cheo thuyen kayak, tam bien tai cac bai cat nho xinh an minh giua cac dao da. Dac biet, khi man suong sang buoi sang bao phu mat vinh, tao nen khung canh huyen ao nhu chon bong lai the ngoai.'},
+  {id:2,title:'Pho Co Hoi An - Di San The Gioi',description:'Pho co Hoi An la thanh pho co thu vi nhat Dong Nam A voi kien truc doc dao',slug:'pho-co-hoi-an',region:'Quang Nam',image:'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=600',content:'Hoi An - thanh pho co huyen dieu nam mien Trung Viet Nam, duoc UNESCO cong nhan la Di san Van hoa The gioi nam 1999. Pho co voi nhung nep nha co reu phong, nhung chiec den long mau sac roi anh xuong dong song Thu Bon tao nen khung canh ro rang trong moi mua. Dac biet vao dem Ram, pho co tac tat den dien, chi thap den long va nhin tuyen chieu sang vang uom huyen ao. Du khach thuong me man voi am thuc dia phuong nhu Cao Lau, Mi Quang, Banh Mi Hoi An.'},
+  {id:3,title:'Sa Pa - Thien Duong Vung Cao',description:'Sa Pa voi ruong bac thang hung vi va van hoa cac dan toc thieu so doc dao',slug:'sa-pa-lao-cai',region:'Lao Cai',image:'https://images.unsplash.com/photo-1552751965-8d8ec0b28e42?w=600',content:'Sa Pa - vung dat nui cao tho mong cua mien Bac Viet Nam, noi co nhung canh quan thien nhien hoanh trang va nen van hoa phong phu cua cac dan toc thieu so. Nhung thua ruong bac thang xanh mat trai dai tren su, phan chieu bau troi buoi sang tao nen buc tranh thuy mac song dong. Day cung la diem xuat phat cho nhung chuyen leo nui chinh phuc dinh Fansipan - noc nha Dong Duong cao 3.143m. Van hoa cua nguoi H Mong, Dao Do, Tay... voi cac phien cho, lam tho cong tay doc dao la trai nghiem khong the bo qua.'},
+  {id:4,title:'Dao Phu Quoc - Hon Ngoc Bien Tay',description:'Phu Quoc la dao lon nhat Viet Nam voi bien xanh va bai cat trang tinh khoi',slug:'dao-phu-quoc',region:'Kien Giang',image:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600',content:'Phu Quoc - hon ngoc xanh cua bien Tay, la dao lon nhat Viet Nam voi dien tich gan 600km2. Bien Phu Quoc noi tieng voi nuoc trong xanh tuyet dep, cac bai cat trang min va he sinh thai bien da dang. Ngoai tam bien, du khach co the kham pha vuon quoc gia Phu Quoc, tham quan cac trang trai nuoc mam truyen thong, thu gian tai cac resort hang sang. Nam Dao voi chui su kien giai tri VinWonders - VinSafari la diem du lich gia dinh ly tuong. Gao tuoi, ghep, hai san tuoi song la nhung dac san khong nen bo qua.'},
+  {id:5,title:'Ha Noi - Nghin Nam Van Hien',description:'Ha Noi thu do nghin nam van hien voi Hoan Kiem ho thom mat va pho co 36 pho phuong',slug:'ha-noi-thu-do',region:'Ha Noi',image:'https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?w=600',content:'Ha Noi - thu do nghin nam van hien cua Viet Nam, noi luu giu nhieu di tich lich su, van hoa quy gia. Ho Hoan Kiem voi Thap Rua va den Ngoc Son la bieu tuong cua thu do. Pho co 36 pho phuong voi nhung nep nha co thu cong my nghe truyen thong tao nen net doc dao rieng cua Ha Noi. Van Mieu - Quoc Tu Giam, lang Bac Ho, Hoang Thanh Thang Long la nhung diem tham quan lich su khong the bo qua. Am thuc Ha Noi voi Pho, Bun Cha, Bun Rieu, Cha Ca La Vong la trai nghiem am thuc khong the nao quen.'},
+  {id:6,title:'TP Ho Chi Minh - Do Thi Nang Dong',description:'Thanh pho Ho Chi Minh la trung tam kinh te lon nhat ca nuoc voi nhip song hien dai',slug:'tp-ho-chi-minh',region:'TP.HCM',image:'https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?w=600',content:'Thanh pho Ho Chi Minh - do thi lon nhat, trung tam kinh te nang dong nhat Viet Nam. Thanh pho vua mang trong minh nhung dau an lich su sau sac qua Bao tang Chung tich Chien tranh, Dia dao Cu Chi, vua la trung tam thuong mai hien dai voi nhung toa nha choc troi lung linh ve dem. Duong Nguyen Hue - con pho di bo dep nhat Sai Gon, cho Ben Thanh - diem mua sam noi tieng, pho Bui Vien - con pho Tay soi dong ve dem. Am thuc Sai Gon da dang voi banh mi, pho, bun bo, mi Quang va hang tram mon an duong pho hap dan.'}
+];
+
+let articles = [];
+
+function getImageUrl(article) {
+  const img = article?.attributes?.cover?.data?.attributes;
+  if (img?.url) return img.url.startsWith('http') ? img.url : 'https://meaningful-canvas-e22ca35c6b.strapiapp.com' + img.url;
+  const idx = (article.id || 1) % FALLBACK.length;
+  return FALLBACK[idx].image;
+}
+
+function renderCards(data, source) {
+  const grid = document.getElementById('articles-grid');
+  if (!data || data.length === 0) { grid.innerHTML = '<p style="color:#999;text-align:center;padding:2rem;">Khong co du lieu.</p>'; return; }
+  grid.innerHTML = data.map((item, i) => {
+    const a = item.attributes || {};
+    const fallback = FALLBACK[i % FALLBACK.length];
+    const title = a.title || item.title || fallback.title;
+    const desc = a.description || item.description || fallback.description;
+    const region = a.category?.data?.attributes?.name || item.region || fallback.region || 'Viet Nam';
+    const imgUrl = getImageUrl(item) || fallback.image;
+    return `<div class="card" onclick="openModal(${i})">
+      <div class="card-img">
+        <img src="${imgUrl}" alt="${title}" onerror="this.src='${fallback.image}'">
+        <span class="card-badge">${region}</span>
+      </div>
+      <div class="card-body">
+        <h3>${title}</h3>
+        <p>${desc}</p>
+        <div class="card-meta">
+          <span>Du Lich Viet Nam</span>
+          <a href="#">Xem Chi Tiet &rarr;</a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const ind = document.getElementById('source-indicator');
+  ind.innerHTML = `<span class="source-badge ${source === 'live' ? 'source-live' : 'source-static'}">${source === 'live' ? '✅ Du lieu tu Strapi CMS (live)' : '📦 Dang hien thi du lieu co san'}</span>`;
+}
+
+function openModal(idx) {
+  const item = articles[idx] || FALLBACK[idx % FALLBACK.length];
+  const a = item.attributes || {};
+  const fallback = FALLBACK[idx % FALLBACK.length];
+  const title = a.title || item.title || fallback.title;
+  const content = a.body || item.content || fallback.content || 'Khong co noi dung.';
+  const imgUrl = getImageUrl(item) || fallback.image;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-img').src = imgUrl;
+  document.getElementById('modal-img').onerror = function(){ this.src = fallback.image; };
+  document.getElementById('modal-meta').innerHTML = `<span class="tag">Du Lich Viet Nam</span>`;
+  const contentDiv = document.getElementById('modal-content');
+  if (typeof content === 'string') { contentDiv.innerHTML = '<p>' + content.replace(/\n/g,'</p><p>') + '</p>'; }
+  else { contentDiv.innerHTML = '<p>Noi dung dang duoc cap nhat...</p>'; }
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('modal').addEventListener('click', function(e){ if (e.target === this) closeModal(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+async function loadData() {
+  // Try direct API
+  try {
+    const res = await fetch(API, {headers:{'Content-Type':'application/json'}});
+    if (res.ok) {
+      const json = await res.json();
+      articles = json.data || [];
+      if (articles.length > 0) { renderCards(articles, 'live'); return; }
+    }
+  } catch(e) { console.log('Direct fetch failed, trying proxy...'); }
+  // Try corsproxy
+  try {
+    const res2 = await fetch(PROXY);
+    if (res2.ok) {
+      const json2 = await res2.json();
+      articles = json2.data || [];
+      if (articles.length > 0) { renderCards(articles, 'live'); return; }
+    }
+  } catch(e) { console.log('Proxy failed, using fallback...'); }
+  // Static fallback
+  articles = FALLBACK;
+  renderCards(FALLBACK, 'static');
+}
+
+loadData();
+</script>
+</body>
+</html>
