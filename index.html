@@ -53,6 +53,8 @@ nav ul a:hover{color:#f39c12}
 .why-icon{font-size:2.5rem;margin-bottom:1rem}
 .why-card h3{color:#1a5276;font-size:1.1rem;margin-bottom:.6rem}
 .why-card p{color:#777;font-size:.9rem;line-height:1.6}
+.why-card{cursor:pointer;position:relative}
+.why-more{color:#f39c12;font-weight:600;font-size:.85rem;margin-top:.8rem;display:inline-block}
 .loading{text-align:center;padding:4rem;color:#666}
 .spinner{border:4px solid #f0f0f0;border-top:4px solid #2e86c1;border-radius:50%;width:50px;height:50px;animation:spin 1s linear infinite;margin:0 auto 1rem}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -137,12 +139,12 @@ footer{background:linear-gradient(135deg,#1a3a4a,#0d2233);color:#ccc;padding:3re
       <p>Kham pha ly do tai sao Viet Nam la diem den yeu thich cua hang trieu du khach quoc te</p>
     </div>
     <div class="why-grid">
-      <div class="why-card"><div class="why-icon">🏖️</div><h3>Bien Dao Tuyet Dep</h3><p>Hang nghin km bien voi cac bai tam cat trang, nuoc xanh trong nhu pha le</p></div>
-      <div class="why-card"><div class="why-icon">🍜</div><h3>Am Thuc Phong Phu</h3><p>Pho, Banh mi, Bun bo Hue... am thuc Viet Nam duoc the gioi cong nhan</p></div>
-      <div class="why-card"><div class="why-icon">🏛️</div><h3>Van Hoa 4000 Nam</h3><p>Nen van hoa dam da ban sac voi cac le hoi truyen thong doc dao qua hang ngan nam lich su</p></div>
-      <div class="why-card"><div class="why-icon">💰</div><h3>Chi Phi Hop Ly</h3><p>Trai nghiem tuyet voi voi chi phi phai chang - mot trong nhung diem den gia tri nhat the gioi</p></div>
-      <div class="why-card"><div class="why-icon">🌿</div><h3>Thien Nhien Hoanh Trang</h3><p>Tu ruong bac thang Sa Pa den hang dong Phong Nha - canh quan thien nhien da dang va an tuong</p></div>
-      <div class="why-card"><div class="why-icon">😊</div><h3>Nguoi Dan Than Thien</h3><p>Nguoi Viet Nam noi tieng than thien, hieu khach, luon chao don du khach bang nu cuoi am ap</p></div>
+      <div class="why-card" onclick="openWhyModal(0)"><div class="why-icon">🏖️</div><h3>Bien Dao Tuyet Dep</h3><p>Hang nghin km bien voi cac bai tam cat trang, nuoc xanh trong nhu pha le</p><span class="why-more">Tim hieu them &rarr;</span></div>
+      <div class="why-card" onclick="openWhyModal(1)"><div class="why-icon">🍜</div><h3>Am Thuc Phong Phu</h3><p>Pho, Banh mi, Bun bo Hue... am thuc Viet Nam duoc the gioi cong nhan</p><span class="why-more">Tim hieu them &rarr;</span></div>
+      <div class="why-card" onclick="openWhyModal(2)"><div class="why-icon">🏛️</div><h3>Van Hoa 4000 Nam</h3><p>Nen van hoa dam da ban sac voi cac le hoi truyen thong doc dao qua hang ngan nam lich su</p><span class="why-more">Tim hieu them &rarr;</span></div>
+      <div class="why-card" onclick="openWhyModal(3)"><div class="why-icon">💰</div><h3>Chi Phi Hop Ly</h3><p>Trai nghiem tuyet voi voi chi phi phai chang - mot trong nhung diem den gia tri nhat the gioi</p><span class="why-more">Tim hieu them &rarr;</span></div>
+      <div class="why-card" onclick="openWhyModal(4)"><div class="why-icon">🌿</div><h3>Thien Nhien Hoanh Trang</h3><p>Tu ruong bac thang Sa Pa den hang dong Phong Nha - canh quan thien nhien da dang va an tuong</p><span class="why-more">Tim hieu them &rarr;</span></div>
+      <div class="why-card" onclick="openWhyModal(5)"><div class="why-icon">😊</div><h3>Nguoi Dan Than Thien</h3><p>Nguoi Viet Nam noi tieng than thien, hieu khach, luon chao don du khach bang nu cuoi am ap</p><span class="why-more">Tim hieu them &rarr;</span></div>
     </div>
   </div>
 </section>
@@ -212,6 +214,27 @@ const FALLBACK = [
 ];
 
 let articles = [];
+
+const WHY_DATA = [
+  {icon:'🏖️',title:'Bien Dao Tuyet Dep',img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800',content:'Viet Nam so huu duong bo bien dai 3.260km voi hang tram bai bien dep tuyet voi. Tu bai bien My Khe (Da Nang) duoc tap chi Forbes binh chon la mot trong nhung bai bien quyen ru nhat hanh tinh, den Nha Trang voi vinh bien trong xanh, hay Phu Quoc voi bai Sao cat trang min nhu duong. He thong dao da dang nhu Con Dao, Ly Son, Cat Ba... mang den nhung trai nghiem lan bien, ngam san ho va kham pha he sinh thai bien phong phu. Nuoc bien am quanh nam, ly tuong cho ca du lich nghi duong lan the thao duoi nuoc.'},
+  {icon:'🍜',title:'Am Thuc Phong Phu',img:'https://images.unsplash.com/photo-1503764654157-72d979d9af2f?w=800',content:'Am thuc Viet Nam duoc the gioi cong nhan la mot trong nhung nen am thuc ngon va lanh manh nhat. Pho - mon an quoc hon quoc tuy, Banh mi duoc tu dien Oxford ghi nhan, Bun Cha tung duoc Tong thong My thuong thuc, Bun Bo Hue dam da, Cao Lau Hoi An doc dao. Moi vung mien co huong vi rieng: mien Bac thanh nha, mien Trung dam da cay nong, mien Nam ngot diu. Am thuc duong pho soi dong voi gia ca phai chang, su dung nhieu rau xanh tuoi va gia vi tu nhien, tao nen nhung mon an vua ngon vua tot cho suc khoe.'},
+  {icon:'🏛️',title:'Van Hoa 4000 Nam',img:'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=800',content:'Viet Nam co nen van hoa lau doi voi lich su hon 4000 nam dung nuoc va giu nuoc. Dat nuoc tu hao voi 8 di san van hoa va thien nhien duoc UNESCO cong nhan nhu Hoang Thanh Thang Long, Pho Co Hoi An, Co Do Hue, Thanh Nha Ho. Cac le hoi truyen thong dac sac nhu Tet Nguyen Dan, le hoi Den Hung, hoi Lim... dien ra quanh nam. Nghe thuat truyen thong nhu Nha Nhac Cung Dinh Hue, Ca Tru, Quan Ho Bac Ninh, Don Ca Tai Tu deu la di san van hoa phi vat the cua nhan loai. Nguoi Viet luu giu nhung gia tri van hoa qua phong tuc, tin nguong va loi song dam da ban sac dan toc.'},
+  {icon:'💰',title:'Chi Phi Hop Ly',img:'https://images.unsplash.com/photo-1528127269322-539801943592?w=800',content:'Viet Nam luon duoc cac tap chi du lich quoc te binh chon la mot trong nhung diem den co chi phi hop ly nhat the gioi. Mot bua an duong pho ngon chi tu 30.000-50.000 dong, phong khach san chat luong tu 300.000-500.000 dong/dem, ve tau xe di chuyen re. Du khach co the trai nghiem tron ven van hoa, am thuc va canh quan ma khong can ngan sach lon. Day la diem den ly tuong cho ca khach du lich tiet kiem (backpacker) lan khach cao cap, voi da dang lua chon tu homestay binh dan den resort 5 sao sang trong.'},
+  {icon:'🌿',title:'Thien Nhien Hoanh Trang',img:'https://images.unsplash.com/photo-1552751965-8d8ec0b28e42?w=800',content:'Thien nhien Viet Nam da dang va hung vi bac nhat Dong Nam A. Tu nhung thua ruong bac thang vang uom mua lua chin o Sa Pa, Mu Cang Chai, den hang dong Son Doong - hang dong tu nhien lon nhat the gioi tai Phong Nha - Ke Bang. Vinh Ha Long voi hang nghin dao da voi ky vi, cao nguyen da Dong Van hung vi, dong bang song Cuu Long tru phu voi he thong kenh rach va cho noi doc dao. Cac vuon quoc gia nhu Cuc Phuong, Cat Tien bao ton he dong thuc vat phong phu. Khi hau da dang tu on doi mien nui den nhiet doi mien Nam tao nen canh quan bon mua tuyet dep.'},
+  {icon:'😊',title:'Nguoi Dan Than Thien',img:'https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?w=800',content:'Nguoi Viet Nam noi tieng tren the gioi voi su than thien, hieu khach va nu cuoi am ap. Du khach quoc te thuong an tuong voi tinh cam chan thanh, su nhiet tinh giup do cua nguoi dan ban dia. O cac vung que, ban co the duoc moi vao nha uong nuoc che, an com cung gia dinh. Tinh than lac quan, can cu va long hieu khach la net dep van hoa duoc luu truyen qua bao the he. Su an toan cao, nguoi dan thien chi va luon san long chi duong, gioi thieu nhung dia diem an uong, vui choi khien du khach cam thay nhu o nha. Day chinh la ly do nhieu du khach quay tro lai Viet Nam nhieu lan.'}
+];
+
+function openWhyModal(idx) {
+  const w = WHY_DATA[idx];
+  if (!w) return;
+  document.getElementById('modal-title').textContent = w.icon + '  ' + w.title;
+  document.getElementById('modal-img').src = w.img;
+  document.getElementById('modal-img').onerror = null;
+  document.getElementById('modal-meta').innerHTML = '<span class="tag">Vi Sao Chon Viet Nam</span>';
+  document.getElementById('modal-content').innerHTML = '<p>' + w.content + '</p>';
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
 
 function getImageUrl(article) {
   const img = article?.attributes?.cover?.data?.attributes;
