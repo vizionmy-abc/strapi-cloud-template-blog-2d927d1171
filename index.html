@@ -58,6 +58,32 @@ nav ul a:hover{color:#f39c12}
 .loading{text-align:center;padding:4rem;color:#666}
 .spinner{border:4px solid #f0f0f0;border-top:4px solid #2e86c1;border-radius:50%;width:50px;height:50px;animation:spin 1s linear infinite;margin:0 auto 1rem}
 @keyframes spin{to{transform:rotate(360deg)}}
+.auth-btns{display:flex;gap:.8rem;align-items:center}
+.auth-btn{padding:.45rem 1.1rem;border-radius:50px;font-weight:600;font-size:.9rem;cursor:pointer;border:none;transition:.3s;text-decoration:none;white-space:nowrap}
+.auth-login{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.auth-login:hover{background:rgba(255,255,255,.15)}
+.auth-signup{background:#f39c12;color:#fff}
+.auth-signup:hover{background:#d68910}
+.user-box{display:flex;align-items:center;gap:.7rem}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:#f39c12;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem}
+.user-name{color:#fff;font-weight:600;font-size:.9rem}
+.auth-modal{background:#fff;border-radius:20px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden}
+.auth-modal-head{background:linear-gradient(135deg,#1a5276,#2e86c1);padding:1.8rem 2rem;color:#fff;position:relative}
+.auth-modal-head h2{font-size:1.5rem;margin-bottom:.3rem}
+.auth-modal-head p{opacity:.85;font-size:.9rem}
+.auth-modal-body{padding:2rem}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-size:.88rem;color:#555;margin-bottom:.4rem;font-weight:600}
+.form-group input{width:100%;padding:.8rem 1rem;border:1.5px solid #ddd;border-radius:10px;font-size:.95rem;transition:.2s}
+.form-group input:focus{outline:none;border-color:#2e86c1}
+.auth-submit{width:100%;padding:.9rem;background:#f39c12;color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;transition:.3s}
+.auth-submit:hover{background:#d68910}
+.auth-submit:disabled{opacity:.6;cursor:not-allowed}
+.auth-switch{text-align:center;margin-top:1.2rem;font-size:.9rem;color:#666}
+.auth-switch a{color:#2e86c1;font-weight:600;cursor:pointer;text-decoration:none}
+.auth-msg{padding:.7rem 1rem;border-radius:8px;font-size:.88rem;margin-bottom:1rem;display:none}
+.auth-msg.error{background:#fdecea;color:#c0392b;display:block}
+.auth-msg.success{background:#eafaf1;color:#1e8449;display:block}
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center;padding:1rem}
 .modal-overlay.active{display:flex}
 .modal{background:#fff;border-radius:20px;max-width:750px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -93,6 +119,15 @@ footer{background:linear-gradient(135deg,#1a3a4a,#0d2233);color:#ccc;padding:3re
       <li><a href="#why">Vi Sao Chon VN</a></li>
       <li><a href="#footer">Lien He</a></li>
     </ul>
+    <div class="auth-btns" id="auth-btns">
+      <a class="auth-btn auth-login" onclick="openAuth('login')">Dang Nhap</a>
+      <a class="auth-btn auth-signup" onclick="openAuth('signup')">Dang Ky</a>
+    </div>
+    <div class="user-box" id="user-box" style="display:none">
+      <div class="user-avatar" id="user-avatar">U</div>
+      <span class="user-name" id="user-name"></span>
+      <a class="auth-btn auth-login" onclick="logout()">Dang Xuat</a>
+    </div>
   </div>
 </nav>
 
@@ -196,6 +231,63 @@ footer{background:linear-gradient(135deg,#1a3a4a,#0d2233);color:#ccc;padding:3re
       <h2 id="modal-title"></h2>
       <div class="meta" id="modal-meta"></div>
       <div class="content" id="modal-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="auth-modal">
+    <div class="modal-header" style="display:none"></div>
+    <div class="auth-modal-head">
+      <button class="modal-close" onclick="closeAuth('login')">✕</button>
+      <h2>Dang Nhap</h2>
+      <p>Chao mung ban tro lai Kham Pha Viet Nam!</p>
+    </div>
+    <div class="auth-modal-body">
+      <div class="auth-msg" id="login-msg"></div>
+      <form onsubmit="return doLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="email@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Mat khau</label>
+          <input type="password" id="login-password" placeholder="Nhap mat khau" required>
+        </div>
+        <button type="submit" class="auth-submit" id="login-submit">Dang Nhap</button>
+      </form>
+      <div class="auth-switch">Chua co tai khoan? <a onclick="switchAuth('signup')">Dang ky ngay</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="signup-modal">
+  <div class="auth-modal">
+    <div class="auth-modal-head">
+      <button class="modal-close" onclick="closeAuth('signup')">✕</button>
+      <h2>Dang Ky</h2>
+      <p>Tao tai khoan de kham pha Viet Nam!</p>
+    </div>
+    <div class="auth-modal-body">
+      <div class="auth-msg" id="signup-msg"></div>
+      <form onsubmit="return doSignup(event)">
+        <div class="form-group">
+          <label>Ten nguoi dung</label>
+          <input type="text" id="signup-username" placeholder="Ten cua ban" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signup-email" placeholder="email@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Mat khau</label>
+          <input type="password" id="signup-password" placeholder="Toi thieu 6 ky tu" minlength="6" required>
+        </div>
+        <button type="submit" class="auth-submit" id="signup-submit">Dang Ky</button>
+      </form>
+      <div class="auth-switch">Da co tai khoan? <a onclick="switchAuth('login')">Dang nhap</a></div>
     </div>
   </div>
 </div>
@@ -320,6 +412,91 @@ async function loadData() {
   articles = FALLBACK;
   renderCards(FALLBACK, 'static');
 }
+
+// ===== AUTH =====
+const AUTH_BASE = 'https://meaningful-canvas-e22ca35c6b.strapiapp.com';
+
+function openAuth(type){ document.getElementById(type+'-modal').classList.add('active'); document.body.style.overflow='hidden'; }
+function closeAuth(type){ document.getElementById(type+'-modal').classList.remove('active'); document.body.style.overflow=''; clearAuthMsg(type); }
+function switchAuth(type){ closeAuth(type==='login'?'signup':'login'); openAuth(type); }
+function clearAuthMsg(type){ const m=document.getElementById(type+'-msg'); if(m){m.className='auth-msg'; m.textContent='';} }
+function showAuthMsg(type, msg, kind){ const m=document.getElementById(type+'-msg'); m.className='auth-msg '+kind; m.textContent=msg; }
+
+function saveSession(jwt, user){
+  localStorage.setItem('kpvn_jwt', jwt);
+  localStorage.setItem('kpvn_user', JSON.stringify(user));
+  renderAuthState();
+}
+function logout(){
+  localStorage.removeItem('kpvn_jwt');
+  localStorage.removeItem('kpvn_user');
+  renderAuthState();
+}
+function renderAuthState(){
+  const user = JSON.parse(localStorage.getItem('kpvn_user')||'null');
+  const btns = document.getElementById('auth-btns');
+  const box = document.getElementById('user-box');
+  if(user){
+    btns.style.display='none';
+    box.style.display='flex';
+    document.getElementById('user-name').textContent = user.username || user.email;
+    document.getElementById('user-avatar').textContent = (user.username||user.email||'U').charAt(0).toUpperCase();
+  } else {
+    btns.style.display='flex';
+    box.style.display='none';
+  }
+}
+
+async function doSignup(e){
+  e.preventDefault();
+  clearAuthMsg('signup');
+  const btn=document.getElementById('signup-submit'); btn.disabled=true; btn.textContent='Dang xu ly...';
+  const username=document.getElementById('signup-username').value.trim();
+  const email=document.getElementById('signup-email').value.trim();
+  const password=document.getElementById('signup-password').value;
+  try{
+    const r=await fetch(AUTH_BASE+'/api/auth/local/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,email,password})});
+    const d=await r.json();
+    if(r.ok && d.jwt){
+      saveSession(d.jwt, d.user);
+      showAuthMsg('signup','Dang ky thanh cong! Dang chao mung '+(d.user.username||'')+'...','success');
+      setTimeout(()=>closeAuth('signup'),1200);
+    } else {
+      showAuthMsg('signup', (d.error&&d.error.message)||'Dang ky that bai. Vui long thu lai.','error');
+    }
+  }catch(err){ showAuthMsg('signup','Loi ket noi: '+err.message,'error'); }
+  btn.disabled=false; btn.textContent='Dang Ky';
+  return false;
+}
+
+async function doLogin(e){
+  e.preventDefault();
+  clearAuthMsg('login');
+  const btn=document.getElementById('login-submit'); btn.disabled=true; btn.textContent='Dang xu ly...';
+  const identifier=document.getElementById('login-email').value.trim();
+  const password=document.getElementById('login-password').value;
+  try{
+    const r=await fetch(AUTH_BASE+'/api/auth/local',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identifier,password})});
+    const d=await r.json();
+    if(r.ok && d.jwt){
+      saveSession(d.jwt, d.user);
+      showAuthMsg('login','Dang nhap thanh cong! Xin chao '+(d.user.username||'')+'...','success');
+      setTimeout(()=>closeAuth('login'),1200);
+    } else {
+      showAuthMsg('login', (d.error&&d.error.message)||'Email hoac mat khau khong dung.','error');
+    }
+  }catch(err){ showAuthMsg('login','Loi ket noi: '+err.message,'error'); }
+  btn.disabled=false; btn.textContent='Dang Nhap';
+  return false;
+}
+
+// Close auth modals on overlay click
+['login-modal','signup-modal'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) el.addEventListener('click', function(ev){ if(ev.target===this){ this.classList.remove('active'); document.body.style.overflow=''; } });
+});
+
+renderAuthState();
 
 loadData();
 </script>
